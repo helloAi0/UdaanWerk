@@ -391,6 +391,119 @@ export interface Database {
         };
         Relationships: [];
       };
+      github_tokens: {
+        Row: {
+          user_id: string;
+          encrypted_token: string;
+          scopes: string | null;
+          github_login: string | null;
+          github_node_id: string | null;
+          fetched_at: string | null;
+          cache_expires_at: string | null;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          user_id: string;
+          encrypted_token: string;
+          scopes?: string | null;
+          github_login?: string | null;
+          github_node_id?: string | null;
+          fetched_at?: string | null;
+          cache_expires_at?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          user_id?: string;
+          encrypted_token?: string;
+          scopes?: string | null;
+          github_login?: string | null;
+          github_node_id?: string | null;
+          fetched_at?: string | null;
+          cache_expires_at?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
+      linkedin_uploads: {
+        Row: {
+          id: string;
+          user_id: string;
+          storage_path: string;
+          parse_state: string;
+          parsed_json: Json | null;
+          confidence: number | null;
+          expires_at: string | null;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          user_id: string;
+          storage_path: string;
+          parse_state: string;
+          parsed_json?: Json | null;
+          confidence?: number | null;
+          expires_at?: string | null;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          user_id?: string;
+          storage_path?: string;
+          parse_state?: string;
+          parsed_json?: Json | null;
+          confidence?: number | null;
+          expires_at?: string | null;
+          created_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "linkedin_uploads_user_id_fkey";
+            columns: ["user_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      resume_picks: {
+        Row: {
+          id: string;
+          user_id: string;
+          credential_id: string;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          user_id: string;
+          credential_id: string;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          user_id?: string;
+          credential_id?: string;
+          created_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "resume_picks_user_id_fkey";
+            columns: ["user_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "resume_picks_credential_id_fkey";
+            columns: ["credential_id"];
+            isOneToOne: false;
+            referencedRelation: "credentials";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
     };
     Views: Record<string, never>;
     Functions: Record<string, never>;
