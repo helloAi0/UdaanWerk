@@ -3,6 +3,7 @@
 import { useTransition } from "react";
 import { Trash2 } from "lucide-react";
 import { deleteAchievement } from "@/app/(app)/profile/journal/actions";
+import { JOURNAL_PROFILE_COPY } from "@/lib/copy/profile";
 
 interface AchievementItem {
   id: string;
@@ -37,9 +38,10 @@ export function AchievementGroup({ monthLabel, items }: AchievementGroupProps) {
 
 function AchievementItem({ item }: { item: AchievementItem }) {
   const [isPending, startTransition] = useTransition();
+  const copy = JOURNAL_PROFILE_COPY.group;
 
   const handleDelete = () => {
-    if (!confirm("Delete this achievement? This cannot be undone.")) return;
+    if (!confirm(copy.deleteConfirm)) return;
     startTransition(async () => {
       await deleteAchievement(item.id);
     });
@@ -70,7 +72,7 @@ function AchievementItem({ item }: { item: AchievementItem }) {
           type="button"
           onClick={handleDelete}
           disabled={isPending}
-          aria-label="Delete achievement"
+          aria-label={copy.deleteAria}
           className="mt-0.5 shrink-0 rounded-[8px] p-1.5 text-muted opacity-0 transition-opacity hover:text-accent-600 group-hover:opacity-100 focus-visible:opacity-100"
         >
           <Trash2 aria-hidden="true" className="h-4 w-4" />

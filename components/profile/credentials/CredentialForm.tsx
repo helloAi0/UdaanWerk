@@ -4,6 +4,7 @@ import { type ReactNode, useRef, useState, useTransition } from "react";
 import { X } from "lucide-react";
 import { upsertCredential } from "@/app/(app)/profile/credentials/actions";
 import { Button } from "@/components/ui/Button";
+import { CREDENTIALS_PROFILE_COPY } from "@/lib/copy/profile";
 
 interface CredentialFormProps {
   trigger: ReactNode;
@@ -24,6 +25,8 @@ export function CredentialForm({ trigger, credentialId, defaultValues }: Credent
   const [isPending, startTransition] = useTransition();
   const dialogRef = useRef<HTMLDivElement | null>(null);
 
+  const copy = CREDENTIALS_PROFILE_COPY.form;
+
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setError(null);
@@ -33,7 +36,7 @@ export function CredentialForm({ trigger, credentialId, defaultValues }: Credent
     startTransition(async () => {
       const result = await upsertCredential(fd);
       if (!result.success) {
-        setError(result.error ?? "Save failed.");
+        setError(result.error ?? copy.saveFailedError);
         return;
       }
       setOpen(false);
@@ -61,12 +64,12 @@ export function CredentialForm({ trigger, credentialId, defaultValues }: Credent
           >
             <div className="mb-5 flex items-center justify-between">
               <h2 id="cred-form-title" className="text-lg font-bold text-ink">
-                {credentialId ? "Edit credential" : "Add credential"}
+                {credentialId ? copy.editTitle : copy.addTitle}
               </h2>
               <button
                 type="button"
                 onClick={() => setOpen(false)}
-                aria-label="Close dialog"
+                aria-label={copy.closeAria}
                 className="inline-flex h-9 w-9 items-center justify-center rounded-[12px] border border-border text-muted hover:text-ink"
               >
                 <X aria-hidden="true" className="h-5 w-5" />
@@ -75,32 +78,32 @@ export function CredentialForm({ trigger, credentialId, defaultValues }: Credent
 
             <form onSubmit={handleSubmit} className="space-y-4" noValidate>
               <div>
-                <label htmlFor="cred-name" className={labelClass}>Name *</label>
+                <label htmlFor="cred-name" className={labelClass}>{copy.fields.name}</label>
                 <input id="cred-name" name="name" type="text" required defaultValue={defaultValues?.name} className={fieldClass} />
               </div>
               <div>
-                <label htmlFor="cred-issuer" className={labelClass}>Issuer</label>
+                <label htmlFor="cred-issuer" className={labelClass}>{copy.fields.issuer}</label>
                 <input id="cred-issuer" name="issuer" type="text" defaultValue={defaultValues?.issuer} className={fieldClass} />
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label htmlFor="cred-issued" className={labelClass}>Issued on</label>
+                  <label htmlFor="cred-issued" className={labelClass}>{copy.fields.issuedOn}</label>
                   <input id="cred-issued" name="issued_on" type="date" defaultValue={defaultValues?.issued_on ?? undefined} className={fieldClass} />
                 </div>
                 <div>
-                  <label htmlFor="cred-expires" className={labelClass}>Expires on</label>
+                  <label htmlFor="cred-expires" className={labelClass}>{copy.fields.expiresOn}</label>
                   <input id="cred-expires" name="expires_on" type="date" defaultValue={defaultValues?.expires_on ?? undefined} className={fieldClass} />
                 </div>
               </div>
               <div>
-                <label htmlFor="cred-url" className={labelClass}>Credential URL</label>
-                <input id="cred-url" name="credential_url" type="url" placeholder="https://www.credly.com/badges/…" defaultValue={defaultValues?.credential_url ?? undefined} className={fieldClass} />
+                <label htmlFor="cred-url" className={labelClass}>{copy.fields.credentialUrl}</label>
+                <input id="cred-url" name="credential_url" type="url" placeholder={copy.fields.credentialUrlPlaceholder} defaultValue={defaultValues?.credential_url ?? undefined} className={fieldClass} />
               </div>
               <div>
-                <label htmlFor="cred-status" className={labelClass}>Attestation</label>
+                <label htmlFor="cred-status" className={labelClass}>{copy.fields.attestation}</label>
                 <select id="cred-status" name="verification_status" defaultValue={defaultValues?.verification_status ?? "unverified"} className={fieldClass}>
-                  <option value="unverified">Unverified</option>
-                  <option value="self_attested">Self-attested</option>
+                  <option value="unverified">{copy.fields.unverifiedOption}</option>
+                  <option value="self_attested">{copy.fields.selfAttestedOption}</option>
                 </select>
               </div>
 
@@ -108,10 +111,10 @@ export function CredentialForm({ trigger, credentialId, defaultValues }: Credent
 
               <div className="flex gap-3 pt-2">
                 <Button type="submit" variant="primary" size="md" disabled={isPending} className="flex-1">
-                  {isPending ? "Saving…" : "Save credential"}
+                  {isPending ? copy.submitSaving : copy.submitIdle}
                 </Button>
                 <Button type="button" variant="ghost" size="md" onClick={() => setOpen(false)} disabled={isPending}>
-                  Cancel
+                  {copy.cancelButton}
                 </Button>
               </div>
             </form>

@@ -8,6 +8,7 @@ import {
   verifyCredential,
 } from "@/app/(app)/profile/credentials/actions";
 import { Button } from "@/components/ui/Button";
+import { CREDENTIALS_PROFILE_COPY } from "@/lib/copy/profile";
 import type { Database } from "@/lib/supabase/database.types";
 
 type Credential = Database["public"]["Tables"]["credentials"]["Row"];
@@ -18,10 +19,12 @@ interface CredentialCardProps {
   pickCount: number;
 }
 
+const copy = CREDENTIALS_PROFILE_COPY.card;
+
 const STATUS_BADGE: Record<string, { label: string; className: string }> = {
-  verified: { label: "Verified", className: "bg-emerald-50 border-emerald-200 text-emerald-700" },
-  self_attested: { label: "Self-attested", className: "bg-amber-50 border-amber-200 text-amber-700" },
-  unverified: { label: "Unverified", className: "bg-surface-alt border-border text-muted" },
+  verified: { label: copy.badges.verified, className: "bg-emerald-50 border-emerald-200 text-emerald-700" },
+  self_attested: { label: copy.badges.self_attested, className: "bg-amber-50 border-amber-200 text-amber-700" },
+  unverified: { label: copy.badges.unverified, className: "bg-surface-alt border-border text-muted" },
 };
 
 export function CredentialCard({ credential, isPick, pickCount }: CredentialCardProps) {
@@ -35,7 +38,7 @@ export function CredentialCard({ credential, isPick, pickCount }: CredentialCard
     setLocalError(null);
     startTransition(async () => {
       const result = await toggleResumePick(credential.id);
-      if (!result.success) setLocalError(result.error ?? "Failed to update pick.");
+      if (!result.success) setLocalError(result.error ?? copy.pickUpdateFailed);
     });
   };
 
@@ -46,7 +49,7 @@ export function CredentialCard({ credential, isPick, pickCount }: CredentialCard
   };
 
   const handleDelete = () => {
-    if (!confirm(`Delete "${credential.name}"? This cannot be undone.`)) return;
+    if (!confirm(copy.deleteConfirm(credential.name))) return;
     startTransition(async () => {
       await deleteCredential(credential.id);
     });
@@ -72,7 +75,7 @@ export function CredentialCard({ credential, isPick, pickCount }: CredentialCard
             {isPick && (
               <span className="inline-flex items-center gap-1 rounded-full border border-brand/30 bg-brand/10 px-2.5 py-0.5 text-xs font-semibold text-brand">
                 <Star aria-hidden="true" className="h-3 w-3 fill-current" />
-                Resume pick
+                {copy.resumePickBadge}
               </span>
             )}
           </div>
@@ -82,8 +85,8 @@ export function CredentialCard({ credential, isPick, pickCount }: CredentialCard
           )}
 
           <div className="mt-1 flex flex-wrap gap-3 text-xs text-muted">
-            {credential.issued_on && <span>Issued {credential.issued_on}</span>}
-            {credential.expires_on && <span>Expires {credential.expires_on}</span>}
+            {credential.issued_on && <span>{copy.issuedPrefix} {credential.issued_on}</span>}
+            {credential.expires_on && <span>{copy.expiresPrefix} {credential.expires_on}</span>}
           </div>
 
           {localError && (
@@ -94,7 +97,7 @@ export function CredentialCard({ credential, isPick, pickCount }: CredentialCard
         <div className="flex shrink-0 flex-wrap items-center gap-2">
           {credential.credential_url && credential.verification_status !== "verified" && (
             <Button type="button" variant="ghost" size="sm" disabled={isPending} onClick={handleVerify}>
-              Verify
+              {copy.verifyButton}
             </Button>
           )}
 
@@ -104,11 +107,11 @@ export function CredentialCard({ credential, isPick, pickCount }: CredentialCard
             size="sm"
             disabled={isPending || (!isPick && !canAddPick)}
             onClick={handleTogglePick}
-            aria-label={isPick ? "Remove from resume picks" : "Add to resume picks"}
-            title={!isPick && !canAddPick ? "Max 5 picks reached" : undefined}
+            aria-label={isPick ? copy.removePickAria : copy.addPickAria}
+            title={!isPick && !canAddPick ? copy.maxPicksTitle : undefined}
           >
             <Star aria-hidden="true" className={`h-4 w-4 ${isPick ? "fill-brand text-brand" : ""}`} />
-            {isPick ? "Unpick" : "Pick"}
+            {isPick ? copy.unpickButton : copy.pickButton}
           </Button>
 
           <Button
@@ -117,7 +120,7 @@ export function CredentialCard({ credential, isPick, pickCount }: CredentialCard
             size="sm"
             disabled={isPending}
             onClick={handleDelete}
-            aria-label={`Delete ${credential.name}`}
+            aria-label={copy.deleteAria(credential.name)}
           >
             <Trash2 aria-hidden="true" className="h-4 w-4 text-muted" />
           </Button>

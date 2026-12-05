@@ -5,6 +5,7 @@ import { Upload } from "lucide-react";
 import { uploadLinkedIn } from "@/app/(app)/profile/linkedin/actions";
 import { Button } from "@/components/ui/Button";
 import { useRouter } from "next/navigation";
+import { LINKEDIN_PROFILE_COPY } from "@/lib/copy/profile";
 
 interface UploadDropzoneProps {
   alreadyConnected: boolean;
@@ -17,9 +18,11 @@ export function UploadDropzone({ alreadyConnected }: UploadDropzoneProps) {
   const inputRef = useRef<HTMLInputElement | null>(null);
   const router = useRouter();
 
+  const copy = LINKEDIN_PROFILE_COPY.dropzone;
+
   const handleFile = (file: File) => {
     if (file.type !== "application/pdf") {
-      setError("Only PDF files are accepted.");
+      setError(copy.onlyPdfError);
       return;
     }
     setError(null);
@@ -29,7 +32,7 @@ export function UploadDropzone({ alreadyConnected }: UploadDropzoneProps) {
       fd.append("file", file);
       const result = await uploadLinkedIn(fd);
       if (!result.success) {
-        setError(result.error ?? "Upload failed.");
+        setError(result.error ?? copy.uploadFailedError);
         return;
       }
       router.push(`/profile/linkedin/review?upload_id=${result.uploadId}`);
@@ -40,13 +43,13 @@ export function UploadDropzone({ alreadyConnected }: UploadDropzoneProps) {
     <div className="space-y-3">
       {alreadyConnected && (
         <p className="text-sm text-muted">
-          You already have LinkedIn data imported. Uploading a new PDF will replace it after you confirm.
+          {copy.alreadyConnectedNotice}
         </p>
       )}
 
       <div
         role="region"
-        aria-label="PDF upload area"
+        aria-label={copy.regionAria}
         onDragOver={(e) => { e.preventDefault(); setIsDragging(true); }}
         onDragLeave={() => setIsDragging(false)}
         onDrop={(e) => {
@@ -69,17 +72,17 @@ export function UploadDropzone({ alreadyConnected }: UploadDropzoneProps) {
           className={`mb-4 h-10 w-10 ${isDragging ? "text-brand" : "text-muted"}`}
         />
         <p className="text-sm font-semibold text-ink">
-          {isPending ? "Uploading and parsing…" : "Drop your LinkedIn PDF here"}
+          {isPending ? copy.uploadingLabel : copy.idleLabel}
         </p>
-        <p className="mt-1 text-sm text-muted">or click to browse</p>
-        <p className="mt-2 text-xs text-muted">PDF only · max 10 MB</p>
+        <p className="mt-1 text-sm text-muted">{copy.browseHint}</p>
+        <p className="mt-2 text-xs text-muted">{copy.constraintsHint}</p>
 
         <input
           ref={inputRef}
           type="file"
           accept="application/pdf"
           className="sr-only"
-          aria-label="Upload LinkedIn PDF"
+          aria-label={copy.fileInputAria}
           onChange={(e) => {
             const file = e.target.files?.[0];
             if (file) handleFile(file);
@@ -94,11 +97,11 @@ export function UploadDropzone({ alreadyConnected }: UploadDropzoneProps) {
       )}
 
       <div className="rounded-[12px] border border-border bg-surface-alt/60 px-4 py-3">
-        <p className="text-xs font-medium text-ink">How to export from LinkedIn</p>
+        <p className="text-xs font-medium text-ink">{copy.howToTitle}</p>
         <ol className="mt-1.5 list-decimal list-inside space-y-0.5 text-xs text-muted">
-          <li>Go to your LinkedIn profile → More → Save to PDF</li>
-          <li>LinkedIn emails you a download link within a few minutes</li>
-          <li>Upload that PDF here</li>
+          {copy.howToSteps.map((step) => (
+            <li key={step}>{step}</li>
+          ))}
         </ol>
       </div>
 
@@ -111,7 +114,7 @@ export function UploadDropzone({ alreadyConnected }: UploadDropzoneProps) {
           onClick={() => inputRef.current?.click()}
         >
           <Upload aria-hidden="true" className="h-4 w-4" />
-          {isPending ? "Uploading…" : "Upload PDF"}
+          {isPending ? copy.buttonUploading : copy.buttonIdle}
         </Button>
       </div>
     </div>

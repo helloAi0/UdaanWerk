@@ -1,3 +1,5 @@
+import { PROVENANCE_CHIP_COPY } from "@/lib/copy/profile";
+
 interface ProvenanceChipProps {
   kind: "github" | "linkedin_pdf" | "credential" | "achievement" | "manual";
   label?: string | null;
@@ -12,17 +14,9 @@ const KIND_STYLES: Record<string, string> = {
   manual: "bg-gray-50 text-gray-600 border-gray-200",
 };
 
-const KIND_LABEL: Record<string, string> = {
-  github: "GitHub",
-  linkedin_pdf: "LinkedIn",
-  credential: "Credential",
-  achievement: "Achievement",
-  manual: "Manual",
-};
-
 export function ProvenanceChip({ kind, label, verifiedAt }: ProvenanceChipProps) {
   const style = KIND_STYLES[kind] ?? KIND_STYLES["manual"]!;
-  const displayLabel = label ?? KIND_LABEL[kind] ?? kind;
+  const displayLabel = label ?? PROVENANCE_CHIP_COPY.kindLabels[kind] ?? kind;
 
   return (
     <span
@@ -30,7 +24,7 @@ export function ProvenanceChip({ kind, label, verifiedAt }: ProvenanceChipProps)
     >
       {verifiedAt && (
         <span
-          aria-label="Verified"
+          aria-label={PROVENANCE_CHIP_COPY.verifiedAria}
           className="h-1.5 w-1.5 shrink-0 rounded-full bg-success"
           aria-hidden="false"
         />

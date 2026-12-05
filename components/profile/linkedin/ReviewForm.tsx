@@ -4,6 +4,7 @@ import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { confirmLinkedIn } from "@/app/(app)/profile/linkedin/actions";
 import { Button } from "@/components/ui/Button";
+import { LINKEDIN_PROFILE_COPY } from "@/lib/copy/profile";
 import type { LinkedInDraft } from "@/lib/linkedin/transform";
 
 interface ReviewFormProps {
@@ -25,10 +26,12 @@ export function ReviewForm({ uploadId, draft }: ReviewFormProps) {
   const [education] = useState(draft?.education ?? []);
   const [certificates] = useState(draft?.certificates ?? []);
 
+  const copy = LINKEDIN_PROFILE_COPY.review;
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!name.trim()) {
-      setError("Name is required.");
+      setError(copy.nameRequiredError);
       return;
     }
     setError(null);
@@ -47,7 +50,7 @@ export function ReviewForm({ uploadId, draft }: ReviewFormProps) {
 
       const result = await confirmLinkedIn(fd);
       if (!result.success) {
-        setError(result.error ?? "Save failed.");
+        setError(result.error ?? copy.saveFailedError);
         return;
       }
       router.push("/profile/linkedin");
@@ -60,10 +63,10 @@ export function ReviewForm({ uploadId, draft }: ReviewFormProps) {
   return (
     <form onSubmit={handleSubmit} className="space-y-6" noValidate>
       <fieldset className="rounded-[16px] border border-border bg-surface p-5 md:p-6">
-        <legend className="mb-4 text-sm font-semibold text-ink">Basic information</legend>
+        <legend className="mb-4 text-sm font-semibold text-ink">{copy.basicLegend}</legend>
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
-            <label htmlFor="li-name" className={labelClass}>Full name *</label>
+            <label htmlFor="li-name" className={labelClass}>{copy.fields.name}</label>
             <input
               id="li-name"
               type="text"
@@ -75,19 +78,19 @@ export function ReviewForm({ uploadId, draft }: ReviewFormProps) {
             />
           </div>
           <div>
-            <label htmlFor="li-label" className={labelClass}>Headline / Title</label>
+            <label htmlFor="li-label" className={labelClass}>{copy.fields.label}</label>
             <input id="li-label" type="text" value={label} onChange={(e) => setLabel(e.target.value)} className={fieldClass} />
           </div>
           <div>
-            <label htmlFor="li-email" className={labelClass}>Email</label>
+            <label htmlFor="li-email" className={labelClass}>{copy.fields.email}</label>
             <input id="li-email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} className={fieldClass} />
           </div>
           <div>
-            <label htmlFor="li-location" className={labelClass}>Location</label>
+            <label htmlFor="li-location" className={labelClass}>{copy.fields.location}</label>
             <input id="li-location" type="text" value={location} onChange={(e) => setLocation(e.target.value)} className={fieldClass} />
           </div>
           <div className="sm:col-span-2">
-            <label htmlFor="li-summary" className={labelClass}>Summary</label>
+            <label htmlFor="li-summary" className={labelClass}>{copy.fields.summary}</label>
             <textarea
               id="li-summary"
               rows={3}
@@ -101,12 +104,12 @@ export function ReviewForm({ uploadId, draft }: ReviewFormProps) {
 
       {work.length > 0 && (
         <fieldset className="rounded-[16px] border border-border bg-surface p-5 md:p-6">
-          <legend className="mb-4 text-sm font-semibold text-ink">Work experience ({work.length} entries)</legend>
+          <legend className="mb-4 text-sm font-semibold text-ink">{copy.workLegend(work.length)}</legend>
           <div className="space-y-3">
             {work.map((w, i) => (
               <div key={i} className="rounded-[12px] border border-border bg-surface-alt/60 px-4 py-3 text-sm">
                 <p className="font-medium text-ink">{w.position} @ {w.company}</p>
-                <p className="text-muted">{w.startDate} – {w.endDate ?? "Present"}</p>
+                <p className="text-muted">{w.startDate} – {w.endDate ?? copy.presentLabel}</p>
                 {w.summary && <p className="mt-1 text-muted line-clamp-2">{w.summary}</p>}
               </div>
             ))}
@@ -116,7 +119,7 @@ export function ReviewForm({ uploadId, draft }: ReviewFormProps) {
 
       {education.length > 0 && (
         <fieldset className="rounded-[16px] border border-border bg-surface p-5 md:p-6">
-          <legend className="mb-4 text-sm font-semibold text-ink">Education ({education.length} entries)</legend>
+          <legend className="mb-4 text-sm font-semibold text-ink">{copy.educationLegend(education.length)}</legend>
           <div className="space-y-3">
             {education.map((e, i) => (
               <div key={i} className="rounded-[12px] border border-border bg-surface-alt/60 px-4 py-3 text-sm">
@@ -130,7 +133,7 @@ export function ReviewForm({ uploadId, draft }: ReviewFormProps) {
 
       {certificates.length > 0 && (
         <fieldset className="rounded-[16px] border border-border bg-surface p-5 md:p-6">
-          <legend className="mb-4 text-sm font-semibold text-ink">Certifications ({certificates.length})</legend>
+          <legend className="mb-4 text-sm font-semibold text-ink">{copy.certificationsLegend(certificates.length)}</legend>
           <div className="space-y-2">
             {certificates.map((c, i) => (
               <div key={i} className="rounded-[12px] border border-border bg-surface-alt/60 px-4 py-2.5 text-sm">
@@ -148,7 +151,7 @@ export function ReviewForm({ uploadId, draft }: ReviewFormProps) {
 
       <div className="flex flex-wrap gap-3 border-t border-border pt-4">
         <Button type="submit" variant="primary" size="lg" disabled={isPending}>
-          {isPending ? "Saving…" : "Confirm and save to profile"}
+          {isPending ? copy.submitSaving : copy.submitIdle}
         </Button>
         <Button
           type="button"
@@ -157,7 +160,7 @@ export function ReviewForm({ uploadId, draft }: ReviewFormProps) {
           onClick={() => router.back()}
           disabled={isPending}
         >
-          Cancel
+          {copy.cancelButton}
         </Button>
       </div>
     </form>

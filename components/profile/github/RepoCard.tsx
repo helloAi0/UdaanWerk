@@ -4,6 +4,7 @@ import { useTransition } from "react";
 import { CheckCircle2, GitBranch, Star, X } from "lucide-react";
 import { confirmProjectDraft, dismissProjectDraft } from "@/app/(app)/profile/github/actions";
 import { Button } from "@/components/ui/Button";
+import { GITHUB_PROFILE_COPY } from "@/lib/copy/profile";
 import type { ProjectDraft } from "@/lib/github/transform";
 
 interface RepoCardProps {
@@ -27,9 +28,11 @@ export function RepoCard({ sourceId, draft, confirmed }: RepoCardProps) {
     });
   };
 
+  const copy = GITHUB_PROFILE_COPY.repoCard;
+
   return (
     <article
-      aria-label={`Repository: ${draft.name}`}
+      aria-label={copy.articleAria(draft.name)}
       className={`rounded-[12px] border p-4 transition-all ${
         confirmed
           ? "border-emerald-200 bg-emerald-50/50"
@@ -58,13 +61,13 @@ export function RepoCard({ sourceId, draft, confirmed }: RepoCardProps) {
             )}
             {draft.is_fork && (
               <span className="rounded-full bg-amber-50 border border-amber-200 px-2 py-0.5 text-xs font-medium text-amber-700">
-                Fork
+                {copy.forkBadge}
               </span>
             )}
             {confirmed && (
               <span className="inline-flex items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-xs font-medium text-emerald-700">
                 <CheckCircle2 aria-hidden="true" className="h-3 w-3" />
-                Confirmed
+                {copy.confirmedBadge}
               </span>
             )}
           </div>
@@ -103,7 +106,7 @@ export function RepoCard({ sourceId, draft, confirmed }: RepoCardProps) {
               size="sm"
               onClick={handleDismiss}
               disabled={isPending}
-              aria-label={`Dismiss ${draft.name}`}
+              aria-label={copy.dismissAria(draft.name)}
             >
               <X aria-hidden="true" className="h-4 w-4" />
             </Button>
@@ -113,10 +116,10 @@ export function RepoCard({ sourceId, draft, confirmed }: RepoCardProps) {
               size="sm"
               onClick={handleConfirm}
               disabled={isPending}
-              aria-label={`Confirm ${draft.name}`}
+              aria-label={copy.confirmAria(draft.name)}
             >
               <CheckCircle2 aria-hidden="true" className="h-4 w-4" />
-              Confirm
+              {copy.confirmButton}
             </Button>
           </div>
         )}

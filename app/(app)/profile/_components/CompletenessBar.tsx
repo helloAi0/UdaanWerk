@@ -1,6 +1,7 @@
 "use client";
 
 import { useReducedMotion } from "motion/react";
+import { PROFILE_HUB_COPY } from "@/lib/copy/profile";
 
 interface CompletenessBarProps {
   percent: number;
@@ -10,17 +11,18 @@ interface CompletenessBarProps {
 
 export function CompletenessBar({ percent, completedCount, totalCount }: CompletenessBarProps) {
   const prefersReduced = useReducedMotion();
+  const copy = PROFILE_HUB_COPY.completeness;
 
   return (
     <div
       role="region"
-      aria-label="Profile completeness"
+      aria-label={copy.regionLabel}
       className="rounded-[12px] border border-border bg-surface p-4 shadow-[var(--shadow-card)]"
     >
       <div className="mb-2 flex items-center justify-between">
-        <span className="text-sm font-semibold text-ink">Profile completeness</span>
+        <span className="text-sm font-semibold text-ink">{copy.title}</span>
         <span className="text-sm font-semibold text-brand">
-          {completedCount} / {totalCount} sections
+          {copy.sectionsRatio(completedCount, totalCount)}
         </span>
       </div>
       <div
@@ -28,7 +30,7 @@ export function CompletenessBar({ percent, completedCount, totalCount }: Complet
         aria-valuenow={percent}
         aria-valuemin={0}
         aria-valuemax={100}
-        aria-label={`${percent}% complete`}
+        aria-label={copy.percentAria(percent)}
         className="h-2.5 w-full overflow-hidden rounded-full bg-surface-alt"
       >
         <div
@@ -40,9 +42,7 @@ export function CompletenessBar({ percent, completedCount, totalCount }: Complet
         />
       </div>
       <p className="mt-1.5 text-xs text-muted">
-        {percent < 100
-          ? "Connect all four sources to build a complete, verified profile."
-          : "Your profile is fully connected. Ready to generate."}
+        {percent < 100 ? copy.incompleteHint : copy.completeHint}
       </p>
     </div>
   );

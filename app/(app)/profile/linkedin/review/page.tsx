@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import { ReviewForm } from "@/components/profile/linkedin/ReviewForm";
+import { LINKEDIN_PROFILE_COPY } from "@/lib/copy/profile";
 import type { LinkedInDraft } from "@/lib/linkedin/transform";
 
 export const dynamic = "force-dynamic";
@@ -34,23 +35,31 @@ export default async function LinkedInReviewPage({
   const isLowConfidence = upload.parse_state === "low_confidence" || upload.parse_state === "failed";
   const expiresAt = upload.expires_at;
 
+  const copy = LINKEDIN_PROFILE_COPY.review;
+
   return (
     <div className="space-y-6">
       <Link href="/profile/linkedin" className="inline-flex items-center gap-1.5 text-sm font-medium text-muted hover:text-ink">
         <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-        Back to LinkedIn
+        {copy.backLabel}
       </Link>
 
       <div>
         <h1 className="text-[26px] font-bold tracking-[-0.02em] text-ink">
-          Review your LinkedIn import
+          {copy.heading}
         </h1>
         <p className="mt-1 text-sm text-muted">
-          Edit any fields before confirming. Nothing is saved to your profile until you click Confirm.
+          {copy.subheading}
         </p>
         {expiresAt && (
           <p className="mt-1 text-xs text-muted">
-            PDF stored until {new Date(expiresAt).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}, then auto-deleted.
+            {copy.expiresNotice(
+              new Date(expiresAt).toLocaleDateString("en-US", {
+                month: "long",
+                day: "numeric",
+                year: "numeric",
+              })
+            )}
           </p>
         )}
       </div>
@@ -60,8 +69,8 @@ export default async function LinkedInReviewPage({
           role="alert"
           className="rounded-[12px] border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800"
         >
-          <strong>Low parse confidence ({Math.round((upload.confidence ?? 0) * 100)}%).</strong>{" "}
-          We had trouble reading this PDF. Please verify and correct all fields before confirming.
+          <strong>{copy.lowConfidencePrefix(Math.round((upload.confidence ?? 0) * 100))}</strong>{" "}
+          {copy.lowConfidenceBody}
         </div>
       )}
 

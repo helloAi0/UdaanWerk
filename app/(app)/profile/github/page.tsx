@@ -6,6 +6,7 @@ import { ConnectGithub } from "@/components/profile/github/ConnectGithub";
 import { RepoCard } from "@/components/profile/github/RepoCard";
 import { ProvenanceChip } from "../_components/ProvenanceChip";
 import { syncGithubData } from "./actions";
+import { GITHUB_PROFILE_COPY } from "@/lib/copy/profile";
 import type { GithubSourcePayload } from "@/lib/github/transform";
 
 export const dynamic = "force-dynamic";
@@ -39,7 +40,7 @@ export default async function GithubProfilePage({
       <div className="flex flex-wrap items-center gap-3">
         <Link href="/profile" className="inline-flex items-center gap-1.5 text-sm font-medium text-muted hover:text-ink">
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-          Profile
+          {GITHUB_PROFILE_COPY.backToProfile}
         </Link>
       </div>
 
@@ -47,32 +48,36 @@ export default async function GithubProfilePage({
         <div>
           <div className="flex items-center gap-2.5">
             <Github className="h-6 w-6 text-ink" aria-hidden="true" />
-            <h1 className="text-[26px] font-bold tracking-[-0.02em] text-ink">GitHub</h1>
+            <h1 className="text-[26px] font-bold tracking-[-0.02em] text-ink">
+              {GITHUB_PROFILE_COPY.heading}
+            </h1>
             {source && (
               <ProvenanceChip kind="github" label={source.label} verifiedAt={source.verified_at} />
             )}
           </div>
           <p className="mt-1 text-sm text-muted">
-            Import your repos as draft project bullets. Review each one before it reaches your resume.
+            {GITHUB_PROFILE_COPY.subheading}
           </p>
         </div>
         {source && (
           <form action={async () => { "use server"; await syncGithubData(userId); }}>
-            <Button type="submit" variant="outline" size="sm">Resync</Button>
+            <Button type="submit" variant="outline" size="sm">
+              {GITHUB_PROFILE_COPY.resyncButton}
+            </Button>
           </form>
         )}
       </div>
 
       {params.error && (
         <div role="alert" className="rounded-[12px] border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">
-          GitHub connection failed. Please try again.
+          {GITHUB_PROFILE_COPY.errorBanner}
         </div>
       )}
 
       {params.synced && (
         <div role="status" className="flex items-center gap-2 rounded-[12px] border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">
           <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
-          GitHub synced successfully.
+          {GITHUB_PROFILE_COPY.syncedBanner}
         </div>
       )}
 
@@ -83,7 +88,7 @@ export default async function GithubProfilePage({
           {unconfirmed.length > 0 && (
             <section aria-labelledby="unconfirmed-heading">
               <h2 id="unconfirmed-heading" className="mb-3 text-sm font-semibold uppercase tracking-wide text-muted">
-                Review drafts ({unconfirmed.length})
+                {GITHUB_PROFILE_COPY.reviewDraftsHeading(unconfirmed.length)}
               </h2>
               <div className="space-y-3">
                 {unconfirmed.map((draft) => (
@@ -101,7 +106,7 @@ export default async function GithubProfilePage({
           {confirmed.length > 0 && (
             <section aria-labelledby="confirmed-heading">
               <h2 id="confirmed-heading" className="mb-3 text-sm font-semibold uppercase tracking-wide text-muted">
-                Confirmed projects ({confirmed.length})
+                {GITHUB_PROFILE_COPY.confirmedProjectsHeading(confirmed.length)}
               </h2>
               <div className="space-y-3">
                 {confirmed.map((draft) => (
@@ -117,7 +122,7 @@ export default async function GithubProfilePage({
           )}
 
           {unconfirmed.length === 0 && confirmed.length === 0 && (
-            <p className="text-sm text-muted">No repositories found in your account.</p>
+            <p className="text-sm text-muted">{GITHUB_PROFILE_COPY.emptyRepos}</p>
           )}
         </div>
       )}

@@ -5,6 +5,7 @@ import { Section } from "@/components/ui/Section";
 import { Reveal } from "@/components/ui/Reveal";
 import { CompletenessBar } from "./_components/CompletenessBar";
 import { SectionCard } from "./_components/SectionCard";
+import { PROFILE_HUB_COPY } from "@/lib/copy/profile";
 
 export const dynamic = "force-dynamic";
 
@@ -32,38 +33,46 @@ export default async function ProfilePage() {
     {
       id: "github",
       icon: <Github className="h-5 w-5" />,
-      title: "GitHub Repos",
-      description: "Import public repos as draft project bullets — confirm to publish.",
+      title: PROFILE_HUB_COPY.cards.github.title,
+      description: PROFILE_HUB_COPY.cards.github.description,
       href: "/profile/github",
       connected: hasGithub,
-      connectedLabel: sources.find((s) => s.kind === "github")?.label ?? "GitHub connected",
+      connectedLabel:
+        sources.find((s) => s.kind === "github")?.label ??
+        PROFILE_HUB_COPY.cards.github.fallbackConnectedLabel,
     },
     {
       id: "linkedin",
       icon: <BookOpen className="h-5 w-5" />,
-      title: "LinkedIn History",
-      description: "Upload your LinkedIn PDF to extract work experience and education.",
+      title: PROFILE_HUB_COPY.cards.linkedin.title,
+      description: PROFILE_HUB_COPY.cards.linkedin.description,
       href: "/profile/linkedin",
       connected: hasLinkedIn,
-      connectedLabel: sources.find((s) => s.kind === "linkedin_pdf")?.label ?? "LinkedIn imported",
+      connectedLabel:
+        sources.find((s) => s.kind === "linkedin_pdf")?.label ??
+        PROFILE_HUB_COPY.cards.linkedin.fallbackConnectedLabel,
     },
     {
       id: "credentials",
       icon: <Shield className="h-5 w-5" />,
-      title: "Credential Vault",
-      description: "Store unlimited credentials — pick up to 5 for your resume.",
+      title: PROFILE_HUB_COPY.cards.credentials.title,
+      description: PROFILE_HUB_COPY.cards.credentials.description,
       href: "/profile/credentials",
       connected: hasCredentials,
-      connectedLabel: `${credentialsRes.count ?? 0} credential${(credentialsRes.count ?? 0) !== 1 ? "s" : ""} stored`,
+      connectedLabel: PROFILE_HUB_COPY.cards.credentials.countLabel(
+        credentialsRes.count ?? 0
+      ),
     },
     {
       id: "journal",
       icon: <Award className="h-5 w-5" />,
-      title: "Achievement Journal",
-      description: "Quick-capture wins, launches, and results for the Writer agent to cite.",
+      title: PROFILE_HUB_COPY.cards.journal.title,
+      description: PROFILE_HUB_COPY.cards.journal.description,
       href: "/profile/journal",
       connected: hasAchievements,
-      connectedLabel: `${achievementsRes.count ?? 0} achievement${(achievementsRes.count ?? 0) !== 1 ? "s" : ""} logged`,
+      connectedLabel: PROFILE_HUB_COPY.cards.journal.countLabel(
+        achievementsRes.count ?? 0
+      ),
     },
   ];
 
@@ -74,10 +83,10 @@ export default async function ProfilePage() {
           id="profile-heading"
           className="text-[28px] font-bold leading-[1.15] tracking-[-0.02em] text-ink md:text-[32px]"
         >
-          Profile
+          {PROFILE_HUB_COPY.heading}
         </h1>
         <p className="mt-1 text-base text-muted">
-          Connect your proof of work. Confirm what goes in. Nothing publishes automatically.
+          {PROFILE_HUB_COPY.subheading}
         </p>
       </Reveal>
 

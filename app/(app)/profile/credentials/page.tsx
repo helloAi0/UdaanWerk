@@ -4,6 +4,7 @@ import { createClient } from "@/lib/supabase/server";
 import { Button } from "@/components/ui/Button";
 import { CredentialCard } from "@/components/profile/credentials/CredentialCard";
 import { CredentialForm } from "@/components/profile/credentials/CredentialForm";
+import { CREDENTIALS_PROFILE_COPY } from "@/lib/copy/profile";
 
 export const dynamic = "force-dynamic";
 
@@ -25,7 +26,7 @@ export default async function CredentialsPage() {
       <div className="flex flex-wrap items-center gap-3">
         <Link href="/profile" className="inline-flex items-center gap-1.5 text-sm font-medium text-muted hover:text-ink">
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-          Profile
+          {CREDENTIALS_PROFILE_COPY.backToProfile}
         </Link>
       </div>
 
@@ -33,19 +34,25 @@ export default async function CredentialsPage() {
         <div>
           <div className="flex items-center gap-2.5">
             <Shield className="h-6 w-6 text-ink" aria-hidden="true" />
-            <h1 className="text-[26px] font-bold tracking-[-0.02em] text-ink">Credential Vault</h1>
+            <h1 className="text-[26px] font-bold tracking-[-0.02em] text-ink">
+              {CREDENTIALS_PROFILE_COPY.heading}
+            </h1>
           </div>
           <p className="mt-1 text-sm text-muted">
-            Store all your credentials. Flag up to 5 as <strong>Resume picks</strong> — those appear on your generated resume.
+            {CREDENTIALS_PROFILE_COPY.subheadingBeforeStrong}
+            <strong>{CREDENTIALS_PROFILE_COPY.subheadingStrong}</strong>
+            {CREDENTIALS_PROFILE_COPY.subheadingAfterStrong}
           </p>
         </div>
-        <CredentialForm trigger={<Button variant="primary" size="sm">Add credential</Button>} />
+        <CredentialForm
+          trigger={<Button variant="primary" size="sm">{CREDENTIALS_PROFILE_COPY.addButton}</Button>}
+        />
       </div>
 
       {pickIds.size > 0 && (
         <section aria-labelledby="picks-heading">
           <h2 id="picks-heading" className="mb-3 text-sm font-semibold uppercase tracking-wide text-muted">
-            Resume picks ({pickIds.size}/5)
+            {CREDENTIALS_PROFILE_COPY.picksHeading(pickIds.size)}
           </h2>
           <div className="space-y-3">
             {credentials
@@ -64,12 +71,12 @@ export default async function CredentialsPage() {
 
       <section aria-labelledby="vault-heading">
         <h2 id="vault-heading" className="mb-3 text-sm font-semibold uppercase tracking-wide text-muted">
-          All credentials ({credentials.length})
+          {CREDENTIALS_PROFILE_COPY.allHeading(credentials.length)}
         </h2>
         {credentials.length === 0 ? (
           <div className="rounded-[16px] border border-dashed border-border bg-surface px-6 py-10 text-center">
-            <p className="text-sm font-medium text-ink">No credentials yet.</p>
-            <p className="mt-1 text-sm text-muted">Add your first certificate, licence, or badge.</p>
+            <p className="text-sm font-medium text-ink">{CREDENTIALS_PROFILE_COPY.emptyTitle}</p>
+            <p className="mt-1 text-sm text-muted">{CREDENTIALS_PROFILE_COPY.emptySubtitle}</p>
           </div>
         ) : (
           <div className="space-y-3">
