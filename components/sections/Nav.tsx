@@ -85,7 +85,7 @@ export function Nav() {
       <motion.div
         aria-hidden="true"
         className="fixed top-0 right-0 left-0 z-[60] h-[2px] origin-left bg-accent"
-        style={{ scaleX: prefersReduced ? scrollYProgress : smoothProgress }}
+        style={{ scaleX: prefersReduced ? 1 : smoothProgress }}
       />
 
       <header
