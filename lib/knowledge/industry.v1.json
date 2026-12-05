@@ -1,0 +1,183 @@
+{
+  "version": "1.0.0",
+  "quarter": "2026-Q4",
+  "clicheBlocklist": [
+    "results-driven",
+    "team player",
+    "think outside the box",
+    "synergy",
+    "hardworking",
+    "detail-oriented",
+    "go-getter",
+    "self-starter",
+    "dynamic professional",
+    "proven track record",
+    "hit the ground running"
+  ],
+  "regionRules": {
+    "us_uk": {
+      "allowPhoto": false,
+      "includeBiodata": false,
+      "includeDeclaration": false,
+      "includeAcademicPercentage": false,
+      "dateFormat": "MMM YYYY"
+    },
+    "india_corporate": {
+      "allowPhoto": false,
+      "includeBiodata": true,
+      "includeDeclaration": true,
+      "includeAcademicPercentage": true,
+      "dateFormat": "MMM YYYY"
+    },
+    "india_campus": {
+      "allowPhoto": false,
+      "includeBiodata": false,
+      "includeDeclaration": true,
+      "includeAcademicPercentage": true,
+      "dateFormat": "MMM YYYY"
+    },
+    "eu": {
+      "allowPhoto": false,
+      "includeBiodata": false,
+      "includeDeclaration": false,
+      "includeAcademicPercentage": false,
+      "dateFormat": "MM/YYYY"
+    }
+  },
+  "roleFamilies": {
+    "backend_engineering": {
+      "currentTerminology": [
+        "distributed systems",
+        "idempotency",
+        "p99 latency",
+        "OpenTelemetry",
+        "Postgres partitioning",
+        "connection pooling",
+        "event-driven architecture",
+        "rate limiting"
+      ],
+      "outdatedTerms": ["SOAP", "XML-RPC", "monolithic CGI", "CORBA"],
+      "expectedSignals": [
+        "throughput or latency metrics",
+        "data store choices and indexing",
+        "API reliability / SLAs"
+      ]
+    },
+    "frontend_engineering": {
+      "currentTerminology": [
+        "Core Web Vitals",
+        "React Server Components",
+        "WCAG AA accessibility",
+        "TypeScript strict mode",
+        "bundle splitting",
+        "optimistic UI",
+        "design system tokens"
+      ],
+      "outdatedTerms": ["jQuery", "AngularJS 1.x", "Bower", "Grunt"],
+      "expectedSignals": [
+        "LCP/INP/CLS or bundle size gains",
+        "accessibility compliance",
+        "state management & caching"
+      ]
+    },
+    "fullstack_engineering": {
+      "currentTerminology": [
+        "end-to-end type safety",
+        "Server Actions",
+        "row-level security",
+        "API contracts",
+        "CI/CD pipelines",
+        "observability"
+      ],
+      "outdatedTerms": ["FTP deploy", "LAMP spaghetti", "jQuery UI"],
+      "expectedSignals": [
+        "owned features from DB schema to UI",
+        "latency & conversion impact",
+        "automated test coverage"
+      ]
+    },
+    "data_ml": {
+      "currentTerminology": [
+        "feature store",
+        "eval harness",
+        "retrieval-augmented generation",
+        "dbt",
+        "vector indexing",
+        "data lineage",
+        "model drift monitoring"
+      ],
+      "outdatedTerms": ["Hadoop MapReduce", "Mahout", "Weka"],
+      "expectedSignals": [
+        "offline/online evaluation metrics",
+        "dataset scale & pipeline SLA",
+        "inference cost or latency reduction"
+      ]
+    },
+    "devops_sre": {
+      "currentTerminology": [
+        "Kubernetes",
+        "Terraform",
+        "SLO error budgets",
+        "OpenTelemetry",
+        "zero-downtime deployment",
+        "GitOps",
+        "incident postmortems"
+      ],
+      "outdatedTerms": ["manual SSH provisioning", "FTP releases", "Nagios-only"],
+      "expectedSignals": [
+        "MTTR or uptime improvements",
+        "infrastructure cost savings",
+        "deployment frequency"
+      ]
+    },
+    "product_management": {
+      "currentTerminology": [
+        "activation funnel",
+        "cohort retention",
+        "A/B experimentation",
+        "PRD",
+        "north star metric",
+        "customer discovery"
+      ],
+      "outdatedTerms": ["waterfall MRD", "vanity pageviews"],
+      "expectedSignals": [
+        "measurable business or retention lift",
+        "cross-functional launch scope",
+        "experimentation rigor"
+      ]
+    },
+    "mobile_engineering": {
+      "currentTerminology": [
+        "SwiftUI",
+        "Jetpack Compose",
+        "offline-first sync",
+        "crash-free sessions",
+        "cold start time",
+        "App Store Connect"
+      ],
+      "outdatedTerms": ["Objective-C MRC", "Eclipse ADT", "PhoneGap"],
+      "expectedSignals": [
+        "crash-free rate or startup latency",
+        "app size reduction",
+        "user engagement or rating impact"
+      ]
+    },
+    "security_engineering": {
+      "currentTerminology": [
+        "threat modeling",
+        "SAST/DAST",
+        "zero trust",
+        "OIDC/OAuth2",
+        "AES-256-GCM",
+        "least privilege",
+        "SBOM"
+      ],
+      "outdatedTerms": ["MD5 password hashing", "perimeter-only firewall", "security through obscurity"],
+      "expectedSignals": [
+        "vulnerability remediation SLA",
+        "auth/crypto architecture",
+        "compliance or audit readiness"
+      ]
+    }
+  }
+}
