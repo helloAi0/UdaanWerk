@@ -1,9 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { AlertTriangle, CheckCircle2, Download, Loader2, Sparkles } from "lucide-react";
+import { AlertTriangle, BookmarkPlus, CheckCircle2, Download, Loader2, Mail, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { GENERATE_COPY } from "@/lib/copy/generate";
+import { MILESTONE6_COPY } from "@/lib/copy/milestone6";
+import { createApplication } from "@/app/(app)/applications/actions";
 import type {
   AuditReport,
   DraftResume,
@@ -43,6 +45,18 @@ export function GenerateWorkbench({
   const [jobSignals, setJobSignals] = useState<JobSignalOutput | null>(null);
   const [activeTab, setActiveTab] = useState<ResultTab>("parser");
   const [addedKeywords, setAddedKeywords] = useState<string[]>([]);
+  const [tracked, setTracked] = useState(false);
+
+  const handleTrackApplication = async () => {
+    if (!generationId || tracked) return;
+    const res = await createApplication({
+      company: "Target Company",
+      role: jobSignals?.title ?? draft?.basics.label ?? "Role",
+      generation_id: generationId,
+      status: "saved",
+    });
+    if (res.success) setTracked(true);
+  };
 
   const hasUnresolved = draft?.provenance.some((p) => p.unresolved) ?? false;
 
@@ -229,7 +243,38 @@ export function GenerateWorkbench({
               <h2 className="text-lg font-bold text-ink">
                 {GENERATE_COPY.result.previewHeading}
               </h2>
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
+                {generationId && (
+                  <>
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="sm"
+                      disabled={tracked}
+                      onClick={handleTrackApplication}
+                    >
+                      <BookmarkPlus aria-hidden="true" className="h-4 w-4" />
+                      {tracked
+                        ? MILESTONE6_COPY.generateActions.trackedLabel
+                        : MILESTONE6_COPY.generateActions.trackButton}
+                    </Button>
+                    <Button
+                      href={`/generate/${generationId}/cover-letter`}
+                      variant="outline"
+                      size="sm"
+                    >
+                      {MILESTONE6_COPY.generateActions.coverLetterLink}
+                    </Button>
+                    <Button
+                      href={`/generate/${generationId}/outreach`}
+                      variant="outline"
+                      size="sm"
+                    >
+                      <Mail aria-hidden="true" className="h-4 w-4" />
+                      {MILESTONE6_COPY.generateActions.outreachLink}
+                    </Button>
+                  </>
+                )}
                 {generationId && !hasUnresolved ? (
                   <>
                     <Button

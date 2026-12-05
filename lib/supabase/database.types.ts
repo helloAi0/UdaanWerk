@@ -22,6 +22,13 @@ export type GenerationStatus =
   | "failed";
 export type ApiKeyProvider = "gemini" | "openai" | "anthropic";
 export type ApiKeyStatus = "active" | "invalid" | "revoked";
+export type ApplicationStatus =
+  | "saved"
+  | "applied"
+  | "interviewing"
+  | "offer"
+  | "rejected"
+  | "ghosted";
 
 export interface Database {
   public: {
@@ -503,6 +510,87 @@ export interface Database {
             referencedColumns: ["id"];
           },
         ];
+      };
+      applications: {
+        Row: {
+          id: string;
+          user_id: string;
+          job_id: string | null;
+          generation_id: string | null;
+          company: string;
+          role: string;
+          status: ApplicationStatus;
+          applied_on: string | null;
+          next_action_on: string | null;
+          notes: string | null;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          user_id: string;
+          job_id?: string | null;
+          generation_id?: string | null;
+          company: string;
+          role: string;
+          status?: ApplicationStatus;
+          applied_on?: string | null;
+          next_action_on?: string | null;
+          notes?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          user_id?: string;
+          job_id?: string | null;
+          generation_id?: string | null;
+          company?: string;
+          role?: string;
+          status?: ApplicationStatus;
+          applied_on?: string | null;
+          next_action_on?: string | null;
+          notes?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
+      cover_letters: {
+        Row: {
+          id: string;
+          user_id: string;
+          generation_id: string;
+          company: string;
+          role: string;
+          draft: Json;
+          unresolved_count: number;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          user_id: string;
+          generation_id: string;
+          company: string;
+          role: string;
+          draft: Json;
+          unresolved_count?: number;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          user_id?: string;
+          generation_id?: string;
+          company?: string;
+          role?: string;
+          draft?: Json;
+          unresolved_count?: number;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [];
       };
     };
     Views: Record<string, never>;
